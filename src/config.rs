@@ -30,6 +30,7 @@ pub(crate) struct RouteConfig {
 }
 
 /// Runtime route, built from a `RouteConfig` after deserialization.
+#[cfg_attr(test, derive(Debug))]
 pub(crate) struct Route {
     pub prefix: String,
     pub balancer: Box<dyn LoadBalancer>,

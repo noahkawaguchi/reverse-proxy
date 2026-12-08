@@ -10,7 +10,7 @@ use {
 
 /// One or more backends selected by fewest active connections.
 /// Skips backends whose `healthy` flag is `false`. Breaks ties randomly.
-#[cfg_attr(test, derive(Debug))]
+#[derive(Debug)]
 pub(crate) struct LeastConnections {
     backends: Vec<Arc<Backend>>,
 }
@@ -96,8 +96,8 @@ mod tests {
             Arc::new(Backend::unhealthy(localhost_addr(8002))),
         ])?;
 
-        assert!(lc.next().is_none());
-        assert!(lc.next().is_none());
+        assert_matches!(lc.next(), None);
+        assert_matches!(lc.next(), None);
 
         Ok(())
     }
