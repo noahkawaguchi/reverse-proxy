@@ -12,7 +12,7 @@ use {
 
 /// One or more backends to be cycled through for round robin load balancing.
 /// Skips backends whose `healthy` flag is `false`.
-#[cfg_attr(test, derive(Debug))]
+#[derive(Debug)]
 pub(crate) struct RoundRobin {
     backends: Vec<Arc<Backend>>,
     counter: AtomicUsize,
@@ -111,8 +111,8 @@ mod tests {
             Arc::new(Backend::unhealthy(localhost_addr(8002))),
         ])?;
 
-        assert!(rr.next().is_none());
-        assert!(rr.next().is_none());
+        assert_matches!(rr.next(), None);
+        assert_matches!(rr.next(), None);
 
         Ok(())
     }

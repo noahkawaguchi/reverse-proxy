@@ -7,6 +7,7 @@ use std::{
 };
 
 /// A handle to a backend. Decrements the backend's active connection count on drop.
+#[cfg_attr(test, derive(Debug))]
 pub(crate) struct BackendGuard {
     backend: Arc<Backend>,
 }
@@ -20,7 +21,7 @@ impl Drop for BackendGuard {
 }
 
 /// A backend address with a healthy or unhealthy state and an active connection count.
-#[cfg_attr(test, derive(Debug))]
+#[derive(Debug)]
 pub(crate) struct Backend {
     addr: SocketAddr,
     healthy: AtomicBool,

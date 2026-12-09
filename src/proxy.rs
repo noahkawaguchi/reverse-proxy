@@ -166,7 +166,10 @@ mod tests {
             backend::Backend, load_balancer::round_robin::RoundRobin, test_utils::localhost_addr,
         },
         hyper::header::HeaderValue,
-        std::net::{IpAddr, Ipv4Addr},
+        std::{
+            assert_matches,
+            net::{IpAddr, Ipv4Addr},
+        },
     };
 
     const BACKEND_ADDR: SocketAddr = localhost_addr(8000);
@@ -185,7 +188,7 @@ mod tests {
     #[test]
     fn resolve_returns_none_when_no_routes_match() -> Result<()> {
         let routes = [new_test_route("/api", 8001)?];
-        assert!(resolve("/other", &routes).is_none());
+        assert_matches!(resolve("/other", &routes), None);
         Ok(())
     }
 
@@ -222,10 +225,10 @@ mod tests {
 
         strip_hop_by_hop_headers(&mut headers);
 
-        assert!(headers.get("connection").is_none());
-        assert!(headers.get("keep-alive").is_none());
-        assert!(headers.get("transfer-encoding").is_none());
-        assert!(headers.get("content-type").is_some());
+        assert_eq!(headers.get("connection"), None);
+        assert_eq!(headers.get("keep-alive"), None);
+        assert_matches!(headers.get("transfer-encoding"), None);
+        assert_matches!(headers.get("content-type"), Some(_));
 
         Ok(())
     }
@@ -241,9 +244,9 @@ mod tests {
 
         strip_hop_by_hop_headers(&mut headers);
 
-        assert!(headers.get("x-custom").is_none());
-        assert!(headers.get("x-another").is_none());
-        assert!(headers.get("x-keep").is_some());
+        assert_eq!(headers.get("x-custom"), None);
+        assert_eq!(headers.get("x-another"), None);
+        assert_matches!(headers.get("x-keep"), Some(_));
 
         Ok(())
     }
@@ -305,9 +308,9 @@ mod tests {
 
         let prepped_req = prepare_request(orig_req, CLIENT_ADDR, BACKEND_ADDR)?;
 
-        assert!(prepped_req.headers().get("connection").is_none());
-        assert!(prepped_req.headers().get("keep-alive").is_none());
-        assert!(prepped_req.headers().get("x-real-header").is_some());
+        assert_eq!(prepped_req.headers().get("connection"), None);
+        assert_eq!(prepped_req.headers().get("keep-alive"), None);
+        assert_matches!(prepped_req.headers().get("x-real-header"), Some(_));
 
         Ok(())
     }
@@ -322,9 +325,9 @@ mod tests {
 
         let prepped_resp = prepare_response(orig_resp);
 
-        assert!(prepped_resp.headers().get("connection").is_none());
-        assert!(prepped_resp.headers().get("transfer-encoding").is_none());
-        assert!(prepped_resp.headers().get("content-type").is_some());
+        assert_eq!(prepped_resp.headers().get("connection"), None);
+        assert_eq!(prepped_resp.headers().get("transfer-encoding"), None);
+        assert_matches!(prepped_resp.headers().get("content-type"), Some(_));
 
         Ok(())
     }
