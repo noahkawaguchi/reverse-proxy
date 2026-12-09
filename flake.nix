@@ -37,6 +37,7 @@
             codebook
             just
             python3
+            tombi
           ];
         };
       }

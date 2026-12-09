@@ -1,5 +1,6 @@
 words = [
     "TOCTOU",
+    "Tombi",
     "addrs",
     "backend's",
     "clippy",
@@ -21,8 +22,5 @@ words = [
     "xff",
     "xzf",
 ]
-ignore_paths = [
-    "Cargo.lock",
-    "flake.lock",
-]
-ignore_patterns = ['\b[a-fA-F0-9]{64}\b']
+
+ignore_paths = ["Cargo.lock", "flake.lock"]
